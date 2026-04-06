@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Akasa Air — Market & Competitive Benchmarking 2026</title>
+<style>
+  :root {
+    --akasa-purple: #6B21A8;
+    --akasa-orange: #F97316;
+    --indigo-blue: #1D4ED8;
+    --air-india-red: #DC2626;
+    --spicejet-red: #B91C1C;
+    --bg: #f0f4f8;
+    --card: #ffffff;
+    --text: #1a1a2e;
+    --muted: #64748b;
+    --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: var(--bg); color: var(--text); font-size: 13px; }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(135deg, #1a1a2e 0%, #6B21A8 50%, #F97316 100%);
+    padding: 32px 40px;
+    color: white;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: "✈"; position: absolute; right: 60px; top: 50%; transform: translateY(-50%);
+    font-size: 120px; opacity: 0.08;
+  }
+  .header h1 { font-size: 26px; font-weight: 900; letter-spacing: -0.5px; }
+  .header p { opacity: 0.8; margin-top: 6px; font-size: 13px; }
+  .header-badges { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+  .hbadge { background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3); border-radius: 6px; padding: 6px 14px; font-size: 12px; font-weight: 600; }
+
+  /* NAV TABS */
+  .nav { background: white; border-bottom: 2px solid var(--border); padding: 0 40px; display: flex; gap: 0; overflow-x: auto; }
+  .nav-btn { padding: 14px 20px; border: none; background: none; cursor: pointer; font-size: 12px; font-weight: 600; color: var(--muted); border-bottom: 3px solid transparent; margin-bottom: -2px; white-space: nowrap; transition: all 0.2s; }
+  .nav-btn.active { color: var(--akasa-purple); border-bottom-color: var(--akasa-orange); }
+
+  /* SECTIONS */
+  .section { display: none; padding: 32px 40px; }
+  .section.active { display: block; }
+  .section-title { font-size: 20px; font-weight: 800; margin-bottom: 6px; }
+  .section-title span { color: var(--akasa-orange); }
+  .section-sub { color: var(--muted); font-size: 12px; margin-bottom: 24px; }
+
+  /* GRIDS */
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+  .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .full { grid-column: 1 / -1; }
+
+  /* CARDS */
+  .card { background: var(--card); border-radius: 14px; padding: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
+  .card h3 { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px; color: var(--akasa-purple); margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+
+  /* KPI CARDS */
+  .kpi-card { background: var(--card); border-radius: 12px; padding: 18px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); text-align: center; border-top: 4px solid var(--akasa-orange); }
+  .kpi-card .num { font-size: 28px; font-weight: 900; color: var(--akasa-purple); }
+  .kpi-card .lbl { font-size: 11px; color: var(--muted); margin-top: 4px; }
+  .kpi-card .delta { font-size: 11px; font-weight: 700; margin-top: 6px; }
+  .delta.up { color: #16a34a; }
+  .delta.down { color: #dc2626; }
+
+  /* MARKET SHARE CHART */
+  .ms-bar { margin-bottom: 12px; }
+  .ms-bar-header { display: flex; justify-content: space-between; margin-bottom: 5px; font-size: 12px; font-weight: 600; }
+  .ms-track { background: #f1f5f9; border-radius: 8px; height: 14px; overflow: hidden; }
+  .ms-fill { height: 14px; border-radius: 8px; transition: width 0.8s ease; }
+
+  /* COMPARISON TABLE */
+  .comp-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .comp-table th { background: linear-gradient(135deg, var(--akasa-purple), #9333ea); color: white; padding: 10px 14px; text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .comp-table td { padding: 10px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .comp-table tr:last-child td { border-bottom: none; }
+  .comp-table tr:nth-child(even) td { background: #fafbfc; }
+  .comp-table .akasa-row td { background: #fdf4ff !important; font-weight: 600; }
+  .airline-label { display: flex; align-items: center; gap: 8px; font-weight: 700; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+
+  /* PILLS */
+  .pill { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 10px; font-weight: 700; }
+  .pill-green { background: #dcfce7; color: #15803d; }
+  .pill-orange { background: #fff7ed; color: #c2410c; }
+  .pill-purple { background: #f3e8ff; color: #6B21A8; }
+  .pill-red { background: #fee2e2; color: #991b1b; }
+  .pill-blue { background: #dbeafe; color: #1e40af; }
+  .pill-gray { background: #f1f5f9; color: #475569; }
+  .pill-yellow { background: #fef9c3; color: #854d0e; }
+
+  /* SCORE METER */
+  .score-meter { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .score-label { font-size: 12px; color: var(--text); width: 140px; flex-shrink: 0; }
+  .score-track { flex: 1; background: #f1f5f9; border-radius: 6px; height: 10px; }
+  .score-fill { height: 10px; border-radius: 6px; }
+  .score-val { font-size: 12px; font-weight: 700; width: 40px; text-align: right; }
+
+  /* BLOCKS */
+  .insight-block { border-left: 4px solid var(--akasa-orange); padding: 10px 14px; background: #fffbf5; border-radius: 0 8px 8px 0; margin-bottom: 10px; }
+  .insight-block h4 { font-size: 12px; font-weight: 700; color: #c2410c; margin-bottom: 4px; }
+  .insight-block p { font-size: 12px; color: #374151; line-height: 1.5; }
+  .risk-block { border-left: 4px solid #dc2626; padding: 10px 14px; background: #fff5f5; border-radius: 0 8px 8px 0; margin-bottom: 10px; }
+  .risk-block h4 { font-size: 12px; font-weight: 700; color: #991b1b; margin-bottom: 4px; }
+  .risk-block p { font-size: 12px; color: #374151; line-height: 1.5; }
+  .opp-block { border-left: 4px solid #16a34a; padding: 10px 14px; background: #f0fdf4; border-radius: 0 8px 8px 0; margin-bottom: 10px; }
+  .opp-block h4 { font-size: 12px; font-weight: 700; color: #15803d; margin-bottom: 4px; }
+  .opp-block p { font-size: 12px; color: #374151; line-height: 1.5; }
+
+  /* SCENARIO */
+  .scenario { border-radius: 12px; padding: 18px; margin-bottom: 12px; }
+  .scenario-bull { background: linear-gradient(135deg, #f0fdf4, #dcfce7); border: 1px solid #86efac; }
+  .scenario-base { background: linear-gradient(135deg, #fff7ed, #ffedd5); border: 1px solid #fed7aa; }
+  .scenario-bear { background: linear-gradient(135deg, #fff5f5, #fee2e2); border: 1px solid #fca5a5; }
+  .scenario h4 { font-size: 13px; font-weight: 800; margin-bottom: 8px; }
+  .scenario-bull h4 { color: #15803d; }
+  .scenario-base h4 { color: #c2410c; }
+  .scenario-bear h4 { color: #991b1b; }
+  .bullet { font-size: 12px; color: #374151; margin: 4px 0; display: flex; gap: 8px; line-height: 1.5; }
+  .bullet::before { content: "▸"; color: var(--akasa-orange); flex-shrink: 0; }
+
+  /* OTP VISUAL */
+  .otp-dial { display: flex; flex-direction: column; align-items: center; }
+  .otp-num { font-size: 32px; font-weight: 900; }
+  .otp-lbl { font-size: 11px; color: var(--muted); }
+
+  /* METRIC ROW */
+  .mrow { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--border); }
+  .mrow:last-child { border-bottom: none; }
+  .mlbl { color: var(--muted); font-size: 12px; }
+  .mval { font-weight: 700; font-size: 12px; }
+
+  /* TREND ARROW */
+  .trend-up::after { content: " ↑"; color: #16a34a; }
+  .trend-down::after { content: " ↓"; color: #dc2626; }
+  .trend-flat::after { content: " →"; color: #d97706; }
+
+  /* FOOTER BANNER */
+  .footer-banner { background: linear-gradient(135deg, var(--akasa-purple), var(--akasa-orange)); color: white; padding: 20px 40px; text-align: center; font-size: 12px; opacity: 0.9; }
+
+  @media (max-width: 768px) {
+    .grid2, .grid3, .grid4 { grid-template-columns: 1fr; }
+    .section { padding: 20px; }
+    .header { padding: 24px 20px; }
+    .nav { padding: 0 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <h1>✈ Akasa Air — Market & Competitive Benchmarking Report</h1>
+  <p>Comprehensive analysis vs IndiGo, Air India Group & broader Indian aviation market · April 2026</p>
+  <div class="header-badges">
+    <span class="hbadge">📊 7 Analysis Modules</span>
+    <span class="hbadge">🇮🇳 Indian Aviation Market</span>
+    <span class="hbadge">📅 Data: DGCA Jan 2026</span>
+    <span class="hbadge">🎯 Strategic Account Plan</span>
+  </div>
+</div>
+
+<!-- NAV -->
+<div class="nav">
+  <button class="nav-btn active" onclick="show('s1',this)">1. Market Position</button>
+  <button class="nav-btn" onclick="show('s2',this)">2. Industry Trends</button>
+  <button class="nav-btn" onclick="show('s3',this)">3. Competitive Benchmark</button>
+  <button class="nav-btn" onclick="show('s4',this)">4. Differentiation</button>
+  <button class="nav-btn" onclick="show('s5',this)">5. Growth vs Profitability</button>
+  <button class="nav-btn" onclick="show('s6',this)">6. Future Outlook</button>
+  <button class="nav-btn" onclick="show('s7',this)">7. Strategic Implications</button>
+</div>
+
+<!-- SECTION 1: MARKET POSITION -->
+<div id="s1" class="section active">
+  <div class="section-title">1. Market Position & <span>Share Trends</span></div>
+  <div class="section-sub">Domestic airline market share by passengers carried — DGCA data, January 2026</div>
+
+  <div class="grid4" style="margin-bottom:20px;">
+    <div class="kpi-card">
+      <div class="num">63.6%</div>
+      <div class="lbl">IndiGo Market Share</div>
+      <div class="delta up">+4% vs Dec 2025 crisis low</div>
+    </div>
+    <div class="kpi-card" style="border-top-color: #DC2626;">
+      <div class="num" style="color:#DC2626;">26.5%</div>
+      <div class="lbl">Air India Group Share</div>
+      <div class="delta down">–3.1% vs Dec 2025 peak</div>
+    </div>
+    <div class="kpi-card" style="border-top-color: #6B21A8;">
+      <div class="num">4.8%</div>
+      <div class="lbl">Akasa Air Share</div>
+      <div class="delta up">+0.2% YoY growth</div>
+    </div>
+    <div class="kpi-card" style="border-top-color:#64748b;">
+      <div class="num">3.9%</div>
+      <div class="lbl">SpiceJet + Others</div>
+      <div class="delta flat">Stable / recovering</div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>🥧 Domestic Market Share — Jan 2026 (DGCA)</h3>
+      <div class="ms-bar">
+        <div class="ms-bar-header"><span style="display:flex;align-items:center;gap:6px;"><span class="dot" style="background:#1D4ED8;"></span>IndiGo</span><span>63.6%</span></div>
+        <div class="ms-track"><div class="ms-fill" style="width:63.6%;background:#1D4ED8;"></div></div>
+      </div>
+      <div class="ms-bar">
+        <div class="ms-bar-header"><span style="display:flex;align-items:center;gap:6px;"><span class="dot" style="background:#DC2626;"></span>Air India Group</span><span>26.5%</span></div>
+        <div class="ms-track"><div class="ms-fill" style="width:26.5%;background:#DC2626;"></div></div>
+      </div>
+      <div class="ms-bar">
+        <div class="ms-bar-header"><span style="display:flex;align-items:center;gap:6px;"><span class="dot" style="background:#6B21A8;"></span>Akasa Air ★</span><span>4.8%</span></div>
+        <div class="ms-track"><div class="ms-fill" style="width:4.8%;background:linear-gradient(90deg,#6B21A8,#F97316);"></div></div>
+      </div>
+      <div class="ms-bar">
+        <div class="ms-bar-header"><span style="display:flex;align-items:center;gap:6px;"><span class="dot" style="background:#B91C1C;"></span>SpiceJet</span><span>3.9%</span></div>
+        <div class="ms-track"><div class="ms-fill" style="width:3.9%;background:#B91C1C;"></div></div>
+      </div>
+      <div class="ms-bar">
+        <div class="ms-bar-header"><span style="display:flex;align-items:center;gap:6px;"><span class="dot" style="background:#94a3b8;"></span>Others</span><span>1.2%</span></div>
+        <div class="ms-track"><div class="ms-fill" style="width:1.2%;background:#94a3b8;"></div></div>
+      </div>
+      <div style="margin-top:14px;padding:10px;background:#fdf4ff;border-radius:8px;font-size:11px;color:#6B21A8;font-weight:600;">
+        ⚠ DUOPOLY WARNING: IndiGo + Air India Group = 90.1% of domestic market
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>📏 Scale Comparison (Fleet & Network)</h3>
+      <table class="comp-table">
+        <thead><tr><th>Metric</th><th>IndiGo</th><th>Air India</th><th>Akasa ★</th></tr></thead>
+        <tbody>
+          <tr><td>Fleet Size</td><td>350+</td><td>120+</td><td class="trend-up">35</td></tr>
+          <tr><td>Aircraft on Order</td><td>1,000+</td><td>470</td><td class="trend-up">191 remaining</td></tr>
+          <tr><td>Domestic Destinations</td><td>85+</td><td>55+</td><td class="trend-up">26</td></tr>
+          <tr><td>International Dest.</td><td>35+</td><td>50+</td><td class="trend-up">6</td></tr>
+          <tr><td>Daily Flights</td><td>2,200+</td><td>600+</td><td class="trend-up">~300+</td></tr>
+          <tr><td>Capacity Mar'26 (seats)</td><td>13M/mo</td><td>3.8M/mo</td><td class="trend-up">909K/mo</td></tr>
+          <tr><td>Capacity Growth YoY</td><td>+1%</td><td>–5%</td><td class="trend-up"><strong>+14% 🚀</strong></td></tr>
+        </tbody>
+      </table>
+      <div style="margin-top:12px;">
+        <span class="pill pill-purple">Akasa capacity growth rate = 14x IndiGo's March 2026</span>
+      </div>
+    </div>
+
+    <div class="card full">
+      <h3>📈 Akasa Market Share Trajectory</h3>
+      <div class="grid4">
+        <div style="text-align:center;padding:10px;background:#f8fafc;border-radius:8px;">
+          <div style="font-size:18px;font-weight:800;color:#6B21A8;">0%</div>
+          <div style="font-size:11px;color:#64748b;">Aug 2022 (Launch)</div>
+        </div>
+        <div style="text-align:center;padding:10px;background:#f8fafc;border-radius:8px;">
+          <div style="font-size:18px;font-weight:800;color:#6B21A8;">~2.5%</div>
+          <div style="font-size:11px;color:#64748b;">Dec 2023</div>
+        </div>
+        <div style="text-align:center;padding:10px;background:#f8fafc;border-radius:8px;">
+          <div style="font-size:18px;font-weight:800;color:#6B21A8;">4.6–4.8%</div>
+          <div style="font-size:11px;color:#64748b;">FY2025</div>
+        </div>
+        <div style="text-align:center;padding:10px;background:linear-gradient(135deg,#f3e8ff,#fdf4ff);border-radius:8px;border:1px solid #d8b4fe;">
+          <div style="font-size:18px;font-weight:800;color:#6B21A8;">4.8% → 8–10%</div>
+          <div style="font-size:11px;color:#64748b;">Jan 2026 → Target 2028</div>
+        </div>
+      </div>
+      <div style="margin-top:14px;">
+        <div class="insight-block"><h4>Gap Analysis vs IndiGo</h4><p>Akasa trails IndiGo by ~58.8 percentage points in domestic market share. However, the gap in <strong>capacity growth rate</strong> is rapidly closing — Akasa grew 14% YoY vs IndiGo's 1%. At this differential, Akasa could reach 8–10% share by 2028, becoming a genuine #3 with clear daylight over SpiceJet.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 2: INDUSTRY TRENDS -->
+<div id="s2" class="section">
+  <div class="section-title">2. Industry Growth & <span>Demand Trends</span></div>
+  <div class="section-sub">Macro tailwinds powering Indian aviation — how Akasa is positioned to capture them</div>
+
+  <div class="grid4" style="margin-bottom:20px;">
+    <div class="kpi-card"><div class="num">$29B</div><div class="lbl">Market Size by 2031</div><div class="delta up">From $14.8B in 2025</div></div>
+    <div class="kpi-card"><div class="num">11.86%</div><div class="lbl">CAGR 2026–2031</div><div class="delta up">Aviation market growth</div></div>
+    <div class="kpi-card"><div class="num">300M</div><div class="lbl">Passengers Projected 2030</div><div class="delta up">From 164M in 2024</div></div>
+    <div class="kpi-card"><div class="num">163+</div><div class="lbl">Operational Airports (2026)</div><div class="delta up">From 74 in 2014</div></div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>📊 Key Market Tailwinds</h3>
+      <div class="insight-block"><h4>Rising Middle Class & Disposable Income</h4><p>Middle-to-high income households are set to rise from ~15% to over 20% of India's population by 2030. Air travel is increasingly seen as affordable, with LCC-driven inflation-adjusted domestic fares falling 21% since 2011.</p></div>
+      <div class="insight-block"><h4>Tier-2 / Tier-3 City Expansion</h4><p>UDAN Scheme 5.0 added 25 new routes and 19 helicopter links in 2024. Plans target 120 new regional destinations over 10 years, serving 40M passengers. Akasa already serves Darbhanga, Bagdogra, Agartala, Dibrugarh — a natural fit.</p></div>
+      <div class="insight-block"><h4>Airport Infrastructure Boom</h4><p>Navi Mumbai International Airport licensed (Sep 2025) and Noida International Airport (Jewar) in pipeline — both markets where Akasa plans to establish hubs. Slot capacity expanding 35% since 2022.</p></div>
+      <div class="insight-block"><h4>International Demand from Indian Diaspora</h4><p>UAE remains India's #1 international market (1.2M seats, 27% share). Saudi Arabia and Singapore are growing fast. Akasa's Gulf-first international strategy directly targets this diaspora corridor.</p></div>
+    </div>
+
+    <div class="card">
+      <h3>🎯 Akasa's Alignment to Trends</h3>
+      <table class="comp-table">
+        <thead><tr><th>Trend</th><th>Akasa Readiness</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>Affordable air travel demand</td><td>ULCC model, lowest CASK via 737 MAX</td><td><span class="pill pill-green">Strong ✓</span></td></tr>
+          <tr><td>Tier-2/3 connectivity</td><td>Multiple underserved city routes</td><td><span class="pill pill-green">Strong ✓</span></td></tr>
+          <tr><td>Gulf & SE Asia diaspora</td><td>Doha, Riyadh, Jeddah, Kuwait, Phuket</td><td><span class="pill pill-green">Active ✓</span></td></tr>
+          <tr><td>New airport hubs (Navi Mumbai, Noida)</td><td>Both in Akasa's expansion plan</td><td><span class="pill pill-yellow">Planned ⏳</span></td></tr>
+          <tr><td>Sustainability preference</td><td>Youngest/greenest fleet, ESG focus</td><td><span class="pill pill-green">Leader ✓</span></td></tr>
+          <tr><td>Digital-first traveller</td><td>New CMO hired, app & eComm push</td><td><span class="pill pill-orange">Developing</span></td></tr>
+          <tr><td>Corporate travel & IATA distribution</td><td>IATA member since Jan 2025</td><td><span class="pill pill-yellow">Early Stage</span></td></tr>
+          <tr><td>Loyalty programme</td><td>NOT YET LAUNCHED</td><td><span class="pill pill-red">Gap ✗</span></td></tr>
+          <tr><td>Duopoly disruption benefit</td><td>IndiGo Dec 2025 crisis opened doors</td><td><span class="pill pill-green">Opportunity ✓</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card full">
+      <h3>🌐 Competitive Positioning on Industry Trends — Heatmap</h3>
+      <table class="comp-table">
+        <thead><tr><th>Macro Trend</th><th>IndiGo</th><th>Air India</th><th>Akasa ★</th><th>SpiceJet</th></tr></thead>
+        <tbody>
+          <tr><td>Domestic network breadth</td><td><span class="pill pill-green">85+ cities</span></td><td><span class="pill pill-blue">55+ cities</span></td><td><span class="pill pill-purple">26 cities</span></td><td><span class="pill pill-gray">~25 cities</span></td></tr>
+          <tr><td>Tier-2/3 penetration</td><td><span class="pill pill-green">Deep</span></td><td><span class="pill pill-blue">Growing</span></td><td><span class="pill pill-purple">Strategic focus</span></td><td><span class="pill pill-orange">Limited</span></td></tr>
+          <tr><td>International reach</td><td><span class="pill pill-green">35+ dest.</span></td><td><span class="pill pill-green">50+ dest.</span></td><td><span class="pill pill-yellow">6 dest.</span></td><td><span class="pill pill-red">Minimal</span></td></tr>
+          <tr><td>Fleet sustainability (emissions)</td><td><span class="pill pill-yellow">Mix of old/new</span></td><td><span class="pill pill-blue">787 + older jets</span></td><td><span class="pill pill-green">All 737 MAX ★</span></td><td><span class="pill pill-red">Aging fleet</span></td></tr>
+          <tr><td>Capacity growth rate (2026)</td><td><span class="pill pill-yellow">+1%</span></td><td><span class="pill pill-red">–5%</span></td><td><span class="pill pill-green">+14% ★</span></td><td><span class="pill pill-green">+14%</span></td></tr>
+          <tr><td>Digital & loyalty maturity</td><td><span class="pill pill-green">6E Prime + App</span></td><td><span class="pill pill-blue">Flying Returns</span></td><td><span class="pill pill-red">No FFP yet</span></td><td><span class="pill pill-orange">SpiceClub</span></td></tr>
+          <tr><td>Financial health</td><td><span class="pill pill-green">Profitable</span></td><td><span class="pill pill-orange">Turnaround</span></td><td><span class="pill pill-yellow">Growth stage</span></td><td><span class="pill pill-red">Distressed</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 3: COMPETITIVE BENCHMARK -->
+<div id="s3" class="section">
+  <div class="section-title">3. Competitive <span>Benchmarking</span></div>
+  <div class="section-sub">Business model analysis, OTP, cost efficiency, and customer value proposition</div>
+
+  <div class="grid2" style="margin-bottom:16px;">
+    <div class="card">
+      <h3>🏗️ Business Model Comparison</h3>
+      <table class="comp-table">
+        <thead><tr><th>Dimension</th><th>IndiGo</th><th>Air India</th><th>Akasa ★</th></tr></thead>
+        <tbody>
+          <tr><td>Model Type</td><td>LCC</td><td>Full-Service Hybrid</td><td><strong>ULCC + "Warm"</strong></td></tr>
+          <tr><td>Fleet Strategy</td><td>Single (A320 family)</td><td>Multi-type</td><td>Single (737 MAX)</td></tr>
+          <tr><td>Cabin Config</td><td>Economy + 6E Prime</td><td>Business + Economy</td><td>All Economy</td></tr>
+          <tr><td>In-flight Meals</td><td>Buy on board</td><td>Included (Business)</td><td>Café Akasa (paid)</td></tr>
+          <tr><td>IFE System</td><td>Streaming via app</td><td>Seatback + streaming</td><td>None (ULCC)</td></tr>
+          <tr><td>Loyalty Prog.</td><td>6E Prime / IndiGo+</td><td>Flying Returns</td><td>❌ None yet</td></tr>
+          <tr><td>Alliances</td><td>None (LCC)</td><td>Star Alliance (AI)</td><td>Etihad codeshare</td></tr>
+          <tr><td>Target Customer</td><td>Budget-conscious</td><td>Premium + corporate</td><td>Affordable + aspirational</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>⏱️ On-Time Performance (OTP) — Jan 2026 Data</h3>
+      <div style="margin-bottom:16px;">
+        <div class="score-meter">
+          <div class="score-label">IndiGo (6E)</div>
+          <div class="score-track"><div class="score-fill" style="width:75.5%;background:#1D4ED8;"></div></div>
+          <div class="score-val">75.5%</div>
+        </div>
+        <div class="score-meter">
+          <div class="score-label">Akasa Air ★</div>
+          <div class="score-track"><div class="score-fill" style="width:71.5%;background:linear-gradient(90deg,#6B21A8,#F97316);"></div></div>
+          <div class="score-val">71.5%</div>
+        </div>
+        <div class="score-meter">
+          <div class="score-label">Air India Group</div>
+          <div class="score-track"><div class="score-fill" style="width:69.8%;background:#DC2626;"></div></div>
+          <div class="score-val">69.8%</div>
+        </div>
+        <div class="score-meter">
+          <div class="score-label">SpiceJet</div>
+          <div class="score-track"><div class="score-fill" style="width:54.8%;background:#B91C1C;"></div></div>
+          <div class="score-val">54.8%</div>
+        </div>
+      </div>
+      <div class="insight-block">
+        <h4>Akasa OTP Insight</h4>
+        <p>Akasa ranks #2 in OTP — a remarkable achievement for a young airline. Combined with its highest Passenger Load Factor (PLF) of 93.8% in Nov 2025, Akasa is operationally punching above its weight class. This is a key differentiator to monetize.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>💲 Pricing Strategy & Customer Value Proposition</h3>
+      <table class="comp-table">
+        <thead><tr><th>Element</th><th>IndiGo</th><th>Air India</th><th>Akasa ★</th></tr></thead>
+        <tbody>
+          <tr><td>Base Fare Philosophy</td><td>Very low (LCC)</td><td>Premium pricing</td><td>Ultra-low (ULCC)</td></tr>
+          <tr><td>Ancillary Revenue</td><td>Seat, baggage, meals</td><td>Lower reliance</td><td>Café, seat, flexi</td></tr>
+          <tr><td>"Flexi" Upgrades</td><td>6E Prime</td><td>Business upgrade</td><td>Flexi Premium</td></tr>
+          <tr><td>Baggage Policy</td><td>15 kg free</td><td>Included (varied)</td><td>15 kg free domestic</td></tr>
+          <tr><td>Brand Tone</td><td>Functional, efficient</td><td>Aspirational legacy</td><td>"Warm & efficient"</td></tr>
+          <tr><td>Refund Flexibility</td><td>Tiered by fare class</td><td>Standard</td><td>Cancellation 2hr prior</td></tr>
+          <tr><td>Eco Positioning</td><td>Low (not a focus)</td><td>Moderate</td><td>High — greenest fleet</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>📦 PLF (Passenger Load Factor) Benchmark</h3>
+      <div style="margin-bottom:16px;">
+        <div class="score-meter">
+          <div class="score-label">Akasa Air ★ (Nov 2025)</div>
+          <div class="score-track"><div class="score-fill" style="width:93.8%;background:linear-gradient(90deg,#6B21A8,#F97316);"></div></div>
+          <div class="score-val">93.8%</div>
+        </div>
+        <div class="score-meter">
+          <div class="score-label">IndiGo (Nov 2025)</div>
+          <div class="score-track"><div class="score-fill" style="width:88.7%;background:#1D4ED8;"></div></div>
+          <div class="score-val">88.7%</div>
+        </div>
+        <div class="score-meter">
+          <div class="score-label">Air India Group</div>
+          <div class="score-track"><div class="score-fill" style="width:87.5%;background:#DC2626;"></div></div>
+          <div class="score-val">87.5%</div>
+        </div>
+        <div class="score-meter">
+          <div class="score-label">SpiceJet</div>
+          <div class="score-track"><div class="score-fill" style="width:87.7%;background:#B91C1C;"></div></div>
+          <div class="score-val">87.7%</div>
+        </div>
+      </div>
+      <div class="insight-block">
+        <h4>Akasa PLF = Industry #1</h4>
+        <p>93.8% PLF means Akasa is flying almost full on every route. This signals strong demand at current fare levels and validates the ULCC model — but also means there is limited buffer for operational disruptions.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 4: DIFFERENTIATION -->
+<div id="s4" class="section">
+  <div class="section-title">4. Strategic <span>Differentiation</span></div>
+  <div class="section-sub">What makes Akasa unique — and whether it's sustainable against scale players</div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>✨ Akasa's Unique Positioning</h3>
+      <div class="insight-block">
+        <h4>1. "Affordable Warmth" — Not Just Cheap</h4>
+        <p>While IndiGo is transactional and SpiceJet is purely price-led, Akasa occupies a distinct "warm & efficient" space. Eco-friendly uniforms, empathetic service design, and a brand promise that resonates with India's aspirational middle class. This is a sustainable positioning gap IndiGo doesn't fill.</p>
+      </div>
+      <div class="insight-block">
+        <h4>2. Greenest Fleet in Indian Skies</h4>
+        <p>All-Boeing 737 MAX fleet with CFM LEAP-1B engines delivers 15% better fuel economy than legacy narrowbodies. This is a genuine operational AND brand differentiator as ESG becomes a procurement criterion for corporate travel buyers.</p>
+      </div>
+      <div class="insight-block">
+        <h4>3. Digital-First DNA</h4>
+        <p>Built from scratch in 2022, Akasa has no legacy IT debt. This allows faster deployment of AI pricing tools, modern app experiences, and customer analytics platforms that incumbents must retrofit at high cost.</p>
+      </div>
+      <div class="insight-block">
+        <h4>4. ULCC Economics at Scale</h4>
+        <p>Single fleet type, no wide-body diversification risk, high utilization. The 93.8% PLF proves demand is there. As the 226-aircraft order delivers, CASK will drop and margin will improve — the classic ULCC maturity curve.</p>
+      </div>
+      <div class="insight-block">
+        <h4>5. International First-Mover Advantage (India ULCC)</h4>
+        <p>First Indian carrier to fly internationally within 19 months of inception. Gulf + SE Asia routes serve high-frequency, high-yield Indian diaspora corridors that IndiGo and Air India have not fully optimized for ULCC price points.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>⚡ Sustainability of Differentiation vs IndiGo</h3>
+      <table class="comp-table">
+        <thead><tr><th>Differentiator</th><th>Sustainable?</th><th>Risk</th></tr></thead>
+        <tbody>
+          <tr><td>New fleet / low emissions</td><td><span class="pill pill-green">High</span></td><td>IndiGo A321XLR also modern</td></tr>
+          <tr><td>"Warm" brand positioning</td><td><span class="pill pill-green">Medium-High</span></td><td>Subjective; hard to maintain at scale</td></tr>
+          <tr><td>Digital-first architecture</td><td><span class="pill pill-green">High</span></td><td>IndiGo investing heavily in tech</td></tr>
+          <tr><td>ULCC price point</td><td><span class="pill pill-yellow">Medium</span></td><td>IndiGo can always price-match</td></tr>
+          <tr><td>Tier-2/3 route focus</td><td><span class="pill pill-yellow">Medium</span></td><td>IndiGo covers 85+ cities already</td></tr>
+          <tr><td>ESG / sustainability brand</td><td><span class="pill pill-green">High (near-term)</span></td><td>Others catching up slowly</td></tr>
+          <tr><td>International Gulf routes</td><td><span class="pill pill-yellow">Medium</span></td><td>Air India/IndiGo well-established</td></tr>
+          <tr><td>No loyalty programme</td><td><span class="pill pill-red">Vulnerability</span></td><td>Customer stickiness is low</td></tr>
+        </tbody>
+      </table>
+      <div style="margin-top:14px;">
+        <div class="risk-block">
+          <h4>The Core Risk: Scale vs Differentiation</h4>
+          <p>Akasa's differentiation works at ~35 aircraft. The critical question is whether "warm & efficient" scales to 100+ aircraft without dilution of service quality — the same challenge that eroded Jet Airways' brand. A loyalty programme and consistent OTP at scale are the two make-or-break execution factors.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 5: GROWTH vs PROFITABILITY -->
+<div id="s5" class="section">
+  <div class="section-title">5. Growth vs <span>Profitability Trade-offs</span></div>
+  <div class="section-sub">Financial maturity comparison and risk factors in Akasa's scaling journey</div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>💰 Financial Maturity Spectrum</h3>
+      <table class="comp-table">
+        <thead><tr><th>Metric</th><th>IndiGo</th><th>Air India</th><th>Akasa ★</th><th>SpiceJet</th></tr></thead>
+        <tbody>
+          <tr><td>Profitability</td><td><span class="pill pill-green">Profitable</span></td><td><span class="pill pill-orange">Turnaround</span></td><td><span class="pill pill-yellow">Growth stage</span></td><td><span class="pill pill-red">Distressed</span></td></tr>
+          <tr><td>Public Listing</td><td><span class="pill pill-green">NSE/BSE listed</span></td><td><span class="pill pill-blue">Tata Group</span></td><td><span class="pill pill-yellow">IPO 2–5 years</span></td><td><span class="pill pill-green">Listed (BSE)</span></td></tr>
+          <tr><td>Fleet Financing</td><td>Mix of own + lease</td><td>Tata backing</td><td>Lease + equity</td><td>Lease (stressed)</td></tr>
+          <tr><td>Revenue Diversification</td><td>Ancillary strong</td><td>Cargo + premium</td><td>Café + seat select</td><td>Low</td></tr>
+          <tr><td>Cash Burn Risk</td><td>Low</td><td>Medium (Tata)</td><td>Medium-High</td><td>Very High</td></tr>
+          <tr><td>Investor Backing</td><td>InterGlobe</td><td>Tata Sons</td><td>Jhunjhunwala estate + PE</td><td>Maran family</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>⚠️ Key Risks in Akasa's Growth Journey</h3>
+      <div class="risk-block"><h4>1. Boeing Delivery Delays</h4><p>Supply chain disruptions have repeatedly delayed 737 MAX deliveries globally. With 191 aircraft remaining on order through 2032, any further delays directly constrain Akasa's capacity and market share growth targets.</p></div>
+      <div class="risk-block"><h4>2. ATF Price Volatility</h4><p>Aviation turbine fuel constitutes ~30–40% of ULCC operating costs. Geopolitical tensions (West Asia conflicts) have caused ATF spikes that squeeze Akasa's thin margins on Gulf routes specifically.</p></div>
+      <div class="risk-block"><h4>3. Pilot Attrition & HR Risk</h4><p>The 2023 pilot exodus caused 700+ cancellations. As IndiGo and Air India expand aggressively, they will continue to poach pilots. Akasa needs a robust retention programme before scaling to 100+ aircraft.</p></div>
+      <div class="risk-block"><h4>4. Cash Burn vs Growth Rate</h4><p>At 30% capacity growth target for FY26, Akasa is investing heavily before reaching profitability. The Jhunjhunwala estate's commitment and potential PE follow-on rounds must bridge the gap to IPO-readiness.</p></div>
+    </div>
+
+    <div class="card full">
+      <h3>📊 Growth vs Profitability — Positioning Matrix</h3>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:12px;margin-top:4px;">
+        <div style="background:#f0fdf4;border-radius:10px;padding:14px;border:1px solid #86efac;">
+          <div style="font-size:11px;font-weight:800;color:#15803d;margin-bottom:6px;">STAR ★ — IndiGo</div>
+          <div class="bullet">Profitable + high growth</div>
+          <div class="bullet">Cash generative machine</div>
+          <div class="bullet">Can price-war any rival</div>
+          <div class="bullet">~64% market share moat</div>
+        </div>
+        <div style="background:#fffbf5;border-radius:10px;padding:14px;border:1px solid #fed7aa;">
+          <div style="font-size:11px;font-weight:800;color:#c2410c;margin-bottom:6px;">TURNAROUND — Air India</div>
+          <div class="bullet">Tata restructuring ongoing</div>
+          <div class="bullet">High investment phase</div>
+          <div class="bullet">Premium + international push</div>
+          <div class="bullet">Target: profitability 2026–27</div>
+        </div>
+        <div style="background:#fdf4ff;border-radius:10px;padding:14px;border:1px solid #d8b4fe;">
+          <div style="font-size:11px;font-weight:800;color:#6B21A8;margin-bottom:6px;">GROWTH ROCKET ★ — Akasa</div>
+          <div class="bullet">Not yet profitable</div>
+          <div class="bullet">30% capacity growth target</div>
+          <div class="bullet">High PLF = demand validated</div>
+          <div class="bullet">Path to profit: scale + ancillary</div>
+        </div>
+        <div style="background:#fff5f5;border-radius:10px;padding:14px;border:1px solid #fca5a5;">
+          <div style="font-size:11px;font-weight:800;color:#991b1b;margin-bottom:6px;">DISTRESSED — SpiceJet</div>
+          <div class="bullet">Financial distress ongoing</div>
+          <div class="bullet">Fleet grounded capacity</div>
+          <div class="bullet">Recovering slowly</div>
+          <div class="bullet">Existential risk remains</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 6: FUTURE OUTLOOK -->
+<div id="s6" class="section">
+  <div class="section-title">6. Future Outlook <span>(3–5 Year Scenarios)</span></div>
+  <div class="section-sub">Market consolidation, airport expansion, and Akasa's strategic trajectory — 2026–2031</div>
+
+  <div class="grid2">
+    <div>
+      <div class="scenario scenario-bull">
+        <h4>🟢 Bull Case: Akasa closes the gap (probability: 35%)</h4>
+        <div class="bullet">Boeing deliveries accelerate; Akasa reaches 80+ aircraft by 2028</div>
+        <div class="bullet">IndiGo suffers repeat operational crisis — passengers migrate permanently</div>
+        <div class="bullet">Akasa launches loyalty programme + corporate travel partnerships</div>
+        <div class="bullet">Market share rises to 10–12% domestically by 2029</div>
+        <div class="bullet">IPO by 2028 at $3–5B valuation; new capital funds next growth phase</div>
+        <div class="bullet">Navi Mumbai + Noida hubs go live — Akasa captures first-mover advantage</div>
+        <div class="bullet">Singapore & Vietnam routes become profitable corridors</div>
+      </div>
+      <div class="scenario scenario-base">
+        <h4>🟡 Base Case: Steady #3 with a strong niche (probability: 50%)</h4>
+        <div class="bullet">Akasa stabilizes at 7–9% domestic share by 2028</div>
+        <div class="bullet">Fleet grows to 60–80 aircraft; 12–15 international destinations</div>
+        <div class="bullet">Profitability achieved by FY2027–28 (unit economics improvement)</div>
+        <div class="bullet">IPO in 2028–2030 window; valued as "quality ULCC" premium</div>
+        <div class="bullet">Carves out Gulf + SE Asia ULCC niche that Air India doesn't serve cost-efficiently</div>
+        <div class="bullet">IndiGo remains dominant; Akasa co-exists profitably in its shadow</div>
+      </div>
+      <div class="scenario scenario-bear">
+        <h4>🔴 Bear Case: Structural challenges constrain growth (probability: 15%)</h4>
+        <div class="bullet">Boeing deliveries remain significantly delayed through 2027</div>
+        <div class="bullet">A second pilot attrition wave triggers cancellations and brand damage</div>
+        <div class="bullet">ATF spikes erode margins; cash burn accelerates</div>
+        <div class="bullet">Market share stagnates at 4–5%; never achieves profitability milestone</div>
+        <div class="bullet">Forced to seek additional PE capital at dilutive valuations</div>
+        <div class="bullet">IPO delayed to 2031+; growth narrative loses credibility</div>
+      </div>
+    </div>
+
+    <div>
+      <div class="card" style="margin-bottom:16px;">
+        <h3>🏗️ Infrastructure Catalysts for Akasa (2026–2031)</h3>
+        <div class="mrow"><span class="mlbl">Navi Mumbai Int'l Airport</span><span class="mval pill pill-green">Hub potential</span></div>
+        <div class="mrow"><span class="mlbl">Noida / Jewar Airport</span><span class="mval pill pill-green">Hub potential</span></div>
+        <div class="mrow"><span class="mlbl">UDAN scheme expansion</span><span class="mval pill pill-purple">120 new routes</span></div>
+        <div class="mrow"><span class="mlbl">Delhi T1 expansion</span><span class="mval pill pill-blue">+35% slot capacity</span></div>
+        <div class="mrow"><span class="mlbl">India airports → 350+ by 2047</span><span class="mval pill pill-yellow">Long-run tailwind</span></div>
+        <div class="mrow"><span class="mlbl">100% FDI in greenfield airports</span><span class="mval pill pill-purple">PPP opportunities</span></div>
+      </div>
+      <div class="card" style="margin-bottom:16px;">
+        <h3>🌍 International Route Expansion Roadmap</h3>
+        <div class="mrow"><span class="mlbl">Current (6 routes)</span><span class="mval">Doha, Riyadh, Jeddah, Kuwait, Abu Dhabi, Phuket</span></div>
+        <div class="mrow"><span class="mlbl">Near-term targets</span><span class="mval">Singapore 🇸🇬 Vietnam 🇻🇳 Kazakhstan 🇰🇿</span></div>
+        <div class="mrow"><span class="mlbl">Medium-term targets</span><span class="mval">Kenya 🇰🇪 Mauritius 🇲🇺 Egypt 🇪🇬 Ethiopia 🇪🇹</span></div>
+        <div class="mrow"><span class="mlbl">2026 target</span><span class="mval pill pill-purple">10 int'l destinations</span></div>
+        <div class="mrow"><span class="mlbl">Codeshare leverage</span><span class="mval pill pill-blue">Etihad → Europe, USA</span></div>
+      </div>
+      <div class="card">
+        <h3>🎯 Can Akasa Close the Gap vs IndiGo?</h3>
+        <div class="insight-block"><h4>Verdict: Unlikely to overtake, highly likely to build a profitable niche</h4><p>IndiGo's 63% market share represents a structural moat built over 15 years. Akasa cannot and need not replicate it. The realistic prize is becoming India's #3 airline with 8–12% share, profitable ULCC economics, and a strong international corridor position — a multi-billion dollar business in its own right.</p></div>
+        <div class="opp-block"><h4>The Real Opportunity: Market Expansion, Not Share Theft</h4><p>India's aviation market is growing from $15B to $29B by 2031. Akasa doesn't need to steal share from IndiGo — it needs to be the default choice for the 200M+ new air passengers India will add over the next decade.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 7: STRATEGIC IMPLICATIONS -->
+<div id="s7" class="section">
+  <div class="section-title">7. Strategic Implications for <span>Your Offering</span></div>
+  <div class="section-sub">Where Akasa will invest — and how to align your product or service to their highest-priority growth initiatives</div>
+
+  <div class="grid2">
+    <div>
+      <h3 style="margin-bottom:12px;font-size:14px;font-weight:800;">🎯 Top Investment Areas (Priority Mapped)</h3>
+
+      <div style="background:white;border-radius:12px;padding:18px;box-shadow:0 2px 8px rgba(0,0,0,0.06);margin-bottom:12px;border-left:5px solid #dc2626;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <div style="font-weight:800;font-size:13px;">🔴 CRITICAL — Loyalty Programme</div>
+          <span class="pill pill-red">Biggest Gap</span>
+        </div>
+        <p style="font-size:12px;color:#374151;line-height:1.5;">Akasa has NO frequent flyer programme — an existential gap for customer retention. As fleet scales to 80+ aircraft, without a loyalty engine, Akasa becomes a commodity price-picker brand. Solutions: Customer Data Platform (CDP), points engine, personalisation engine, co-branded credit card infrastructure.</p>
+      </div>
+
+      <div style="background:white;border-radius:12px;padding:18px;box-shadow:0 2px 8px rgba(0,0,0,0.06);margin-bottom:12px;border-left:5px solid #F97316;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <div style="font-weight:800;font-size:13px;">🟠 HIGH — Revenue Management & AI Pricing</div>
+          <span class="pill pill-orange">Scaling Need</span>
+        </div>
+        <p style="font-size:12px;color:#374151;line-height:1.5;">At 35 aircraft and 93.8% PLF, manual pricing optimization is leaving money on the table. AI-driven dynamic pricing, demand forecasting, and O&D revenue management become critical as the network grows to 80+ aircraft and 15+ international routes with complex connecting traffic.</p>
+      </div>
+
+      <div style="background:white;border-radius:12px;padding:18px;box-shadow:0 2px 8px rgba(0,0,0,0.06);margin-bottom:12px;border-left:5px solid #6B21A8;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <div style="font-weight:800;font-size:13px;">🟣 HIGH — Corporate Travel & B2B Distribution</div>
+          <span class="pill pill-purple">IATA Enabled</span>
+        </div>
+        <p style="font-size:12px;color:#374151;line-height:1.5;">Post-IATA membership (Jan 2025) Akasa can now access GDS channels, OBTs, and corporate accounts. New CMO focus on eCommerce and partnerships. Solutions: TMC integration, NDC distribution APIs, corporate account management tools, B2B booking platforms.</p>
+      </div>
+
+      <div style="background:white;border-radius:12px;padding:18px;box-shadow:0 2px 8px rgba(0,0,0,0.06);margin-bottom:12px;border-left:5px solid #1D4ED8;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <div style="font-weight:800;font-size:13px;">🔵 MEDIUM-HIGH — HR & Workforce Planning</div>
+          <span class="pill pill-blue">Post-Crisis Need</span>
+        </div>
+        <p style="font-size:12px;color:#374151;line-height:1.5;">The 2023 pilot attrition crisis and 2026 CCO resignation expose a cultural and retention challenge. As Akasa scales to 70–80 aircraft it will need 500+ additional pilots and 2,000+ additional staff. Solutions: workforce planning tools, compensation benchmarking, pilot training management, HR analytics.</p>
+      </div>
+
+      <div style="background:white;border-radius:12px;padding:18px;box-shadow:0 2px 8px rgba(0,0,0,0.06);margin-bottom:12px;border-left:5px solid #16a34a;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <div style="font-weight:800;font-size:13px;">🟢 GROWING — ESG & Sustainability Reporting</div>
+          <span class="pill pill-green">Brand Core</span>
+        </div>
+        <p style="font-size:12px;color:#374151;line-height:1.5;">Akasa's "greenest fleet" positioning requires substantiation with data. As corporate clients and institutional investors (pre-IPO) demand ESG metrics, carbon tracking dashboards, SAF procurement analytics, and sustainability reporting tools become table-stakes.</p>
+      </div>
+    </div>
+
+    <div>
+      <div class="card" style="margin-bottom:16px;">
+        <h3>📅 Engagement Timing by Opportunity</h3>
+        <table class="comp-table">
+          <thead><tr><th>Opportunity</th><th>Best Window</th><th>Trigger Event</th></tr></thead>
+          <tbody>
+            <tr><td>Loyalty Platform</td><td>Q2–Q3 2026</td><td>New CMO (Naarayan TV)</td></tr>
+            <tr><td>AI Revenue Mgmt</td><td>Q3 2026</td><td>Fleet hits 40+ aircraft</td></tr>
+            <tr><td>Corporate Distribution</td><td>Q2 2026</td><td>New CCO transition</td></tr>
+            <tr><td>HR / Workforce</td><td>Q4 2026</td><td>Next hiring wave for FY27</td></tr>
+            <tr><td>ESG / Sustainability</td><td>Q1 2027</td><td>Pre-IPO due diligence</td></tr>
+            <tr><td>Digital CX / App</td><td>Q3 2026</td><td>3rd anniversary push</td></tr>
+            <tr><td>Ancillary Revenue Mgmt</td><td>Q2 2026</td><td>Café Akasa scale-up</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card" style="margin-bottom:16px;">
+        <h3>👥 Decision Maker Map</h3>
+        <div class="mrow"><span class="mlbl">CEO & MD — Vinay Dube</span><span class="mval pill pill-purple">Strategic Vision</span></div>
+        <div class="mrow"><span class="mlbl">CMO — Naarayan TV</span><span class="mval pill pill-orange">Loyalty, CX, eComm</span></div>
+        <div class="mrow"><span class="mlbl">CCO — Anand Srinivasan</span><span class="mval pill pill-blue">Commercial, Distribution</span></div>
+        <div class="mrow"><span class="mlbl">CIO (transitioning)</span><span class="mval pill pill-green">Technology infra</span></div>
+        <div class="mrow"><span class="mlbl">CFO / Finance</span><span class="mval pill pill-yellow">IPO readiness, ROI</span></div>
+        <div class="mrow"><span class="mlbl">Jhunjhunwala Estate Board</span><span class="mval pill pill-purple">Growth & capital approval</span></div>
+      </div>
+      <div class="card">
+        <h3>🏆 Recommended Account Positioning</h3>
+        <div class="opp-block"><h4>Lead with Growth Enablement, Not Cost Cutting</h4><p>Akasa is in investment mode. Position your solution as a <strong>revenue accelerator</strong> and <strong>growth enabler</strong>, not a cost saver. Tie proposals to: "This gets you to 8% market share faster" or "This is the infrastructure for your IPO story."</p></div>
+        <div class="opp-block"><h4>Leverage the Duopoly Narrative</h4><p>IndiGo's Dec 2025 operational crisis and government recognition of duopoly risk creates political will for Akasa's growth. Frame your solution as enabling Akasa to be India's resilient 3rd carrier — a narrative that resonates with their board and external stakeholders.</p></div>
+        <div class="insight-block"><h4>IPO Readiness as a Conversion Trigger</h4><p>Akasa's 2–5 year IPO window means every investment decision is being evaluated for its contribution to an exit story. Compliance tools, ESG dashboards, financial analytics, and operational platforms that "look good in a prospectus" have a natural buyer at Akasa right now.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="footer-banner">
+  ✈ Akasa Air Competitive Intelligence Report — April 2026 | Data Sources: DGCA, OAG, IATA, Mordor Intelligence, Business Standard
+</div>
+
+<script>
+function show(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>
